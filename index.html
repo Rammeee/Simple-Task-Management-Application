@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Task Management</h1>
+      </div>
+      <div class="task-counter" aria-live="polite">
+        <span id="taskCount">0</span>
+        <small>Total tasks</small>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="task-form-panel" aria-labelledby="formTitle">
+        <div class="panel-heading">
+          <h2 id="formTitle">Create Task</h2>
+          <p>Add work items, assign status, and keep the board current.</p>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input type="hidden" id="taskId">
+
+          <label for="title">Task title</label>
+          <input type="text" id="title" name="title" placeholder="Design dashboard layout" required>
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="5" placeholder="Add task details, requirements, or next steps."></textarea>
+
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitButton">Create Task</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancelEditButton">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="task-board" aria-labelledby="boardTitle">
+        <div class="board-toolbar">
+          <div>
+            <h2 id="boardTitle">Tasks</h2>
+            <p id="statusSummary">Loading tasks...</p>
+          </div>
+          <button class="btn btn-secondary" id="refreshButton" type="button">Refresh</button>
+        </div>
+
+        <div id="message" class="message hidden" role="status"></div>
+        <div id="tasksContainer" class="tasks-container" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
